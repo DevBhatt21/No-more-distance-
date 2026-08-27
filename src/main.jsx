@@ -55,6 +55,12 @@
       title: "Family",
       subtitle: "Warm, nostalgic & heartfelt",
     },
+    {
+      id: "rakshabandhan",
+      emoji: "✿",
+      title: "Raksha Bandhan",
+      subtitle: "A virtual gift between brother & sister",
+    },
   ];
 
   /* =========================================================
@@ -241,6 +247,42 @@
 
       doodles: ["♡", "✦", "⌂", "★", "∞"],
     },
+
+    rakshabandhan: {
+      theme: "rakshabandhan",
+
+      hero: "For my forever teammate and favourite sibling.",
+
+      intro:
+        "A little virtual gift for the bond that has survived every argument, every secret and every stage of growing up.",
+
+      noteTitle: "Things I should say more often",
+
+      timeline: "Our sibling story",
+
+      timelineHeading:
+        "The little moments that made us who we are.",
+
+      photos: "Our memories",
+
+      photosHeading:
+        "Proof that the best memories are better when shared.",
+
+      song: "Our sibling anthem",
+
+      songDescription:
+        "Add the song that always brings back a memory of us.",
+
+      final: "One promise for my sibling…",
+
+      finalPrompt:
+        "What's one thing about your brother or sister you'll always be grateful for?",
+
+      secret:
+        "No matter how much we grow or where life takes us, you will always have me in your corner.",
+
+      doodles: ["✿", "∞", "♡", "★", "rakhi"],
+    },
   };
 
   /* =========================================================
@@ -286,6 +328,14 @@
       accent: "#d7e3dc",
       background: "#eef4f0",
       paper: "#fbfdfb",
+    },
+
+    rakshabandhan: {
+      primary: "#a34d2e",
+      secondary: "#d48846",
+      accent: "#f2d49b",
+      background: "#fbf1df",
+      paper: "#fffaf0",
     },
   };
 
@@ -614,6 +664,7 @@
             data={data}
             update={update}
             copy={copy}
+            relationship={relationship}
           />
         ),
       },
@@ -942,7 +993,7 @@ if (mode === "error") {
           (relationship) => (
             <button
               key={relationship.id}
-              className={`relationship ${
+              className={`relationship relationship-${relationship.id} ${
                 data.relationship ===
                 relationship.id
                   ? "selected"
@@ -955,6 +1006,14 @@ if (mode === "error") {
                 )
               }
             >
+
+              {relationship.id === "rakshabandhan" && (
+                <span className="rakhi-mark" aria-hidden="true">
+                  <span className="rakhi-thread" />
+                  <span className="rakhi-bead" />
+                  <span className="rakhi-thread" />
+                </span>
+              )}
 
               <span className="relationship-icon">
                 {relationship.emoji}
@@ -991,14 +1050,17 @@ if (mode === "error") {
     data,
     update,
     copy,
+    relationship,
   }) {
+    const isRakshaBandhan = relationship === "rakshabandhan";
+
     return (
       <div className="form-grid">
 
         <div className="field full">
 
           <label>
-            Their name
+            {isRakshaBandhan ? "Your sibling's name" : "Their name"}
           </label>
 
           <input
@@ -1009,7 +1071,7 @@ if (mode === "error") {
                 event.target.value
               )
             }
-            placeholder="e.g. Ananya"
+            placeholder={isRakshaBandhan ? "e.g. Arjun" : "e.g. Ananya"}
           />
 
         </div>
@@ -1036,7 +1098,9 @@ if (mode === "error") {
         <div className="field">
 
           <label>
-            What do you call them?
+            {isRakshaBandhan
+              ? "What do you call your sibling?"
+              : "What do you call them?"}
           </label>
 
           <input
@@ -1047,7 +1111,11 @@ if (mode === "error") {
                 event.target.value
               )
             }
-            placeholder="e.g. idiot, sunshine..."
+            placeholder={
+              isRakshaBandhan
+                ? "e.g. bhai, didi, partner-in-crime..."
+                : "e.g. idiot, sunshine..."
+            }
           />
 
         </div>
@@ -1055,7 +1123,7 @@ if (mode === "error") {
         <div className="field full">
 
           <label>
-            Opening note
+            {isRakshaBandhan ? "Your rakhi note" : "Opening note"}
           </label>
 
           <textarea
@@ -1070,8 +1138,9 @@ if (mode === "error") {
           />
 
           <span className="hint">
-            Write it exactly how you
-            would say it.
+            {isRakshaBandhan
+              ? "Add a message that feels like the two of you."
+              : "Write it exactly how you would say it."}
           </span>
 
         </div>
@@ -1765,6 +1834,10 @@ if (mode === "error") {
                 "family" &&
                 "⌂ FOR SOMEONE WHO FEELS LIKE HOME"}
 
+              {relationship ===
+                "rakshabandhan" &&
+                "✿ FOR MY BROTHER OR SISTER"}
+
             </div>
 
             <h1>
@@ -1846,6 +1919,10 @@ if (mode === "error") {
                 {relationship ===
                   "family" &&
                   "⌂ MADE FOR HOME"}
+
+                {relationship ===
+                  "rakshabandhan" &&
+                  "✿ MADE FOR MY SIBLING"}
 
               </div>
 

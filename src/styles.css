@@ -334,6 +334,51 @@ a {
     var(--theme-primary);
 }
 
+.rakhi-mark {
+  display: flex;
+
+  align-items: center;
+
+  width: 92px;
+
+  height: 24px;
+
+  margin-bottom: 2px;
+}
+
+.rakhi-thread {
+  height: 3px;
+
+  flex: 1;
+
+  background:
+    repeating-linear-gradient(
+      135deg,
+      var(--theme-secondary) 0 4px,
+      var(--theme-accent) 4px 8px
+    );
+}
+
+.rakhi-bead {
+  width: 22px;
+
+  height: 22px;
+
+  border: 5px solid var(--theme-secondary);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(circle at center, var(--theme-primary) 0 4px, var(--theme-accent) 5px 100%);
+
+  box-shadow:
+    0 0 0 3px var(--theme-accent);
+}
+
+.relationship-rakshabandhan .relationship-icon {
+  display: none;
+}
+
 .relationship strong {
   font-size: 16px;
 }
