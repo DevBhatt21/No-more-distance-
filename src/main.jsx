@@ -415,56 +415,25 @@
   const [creatingGift, setCreatingGift] =
     useState(false);
 
-      React.useEffect(() => {
-    if (!giftId) return;
-
-    const loadGift = async () => {
-      try {
-        const { data: gift, error } =
-          await supabase
-            .from("gifts")
-            .select("gift_data")
-            .eq("id", giftId)
-            .single();
-
-        if (error) {
-          throw error;
-        }
-
-        setData(gift.gift_data);
-        setMode("view");
-      } catch (error) {
-        console.error(
-          "Failed to load gift:",
-          error
-        );
-
-        setMode("error");
-      } finally {
-        setLoadingGift(false);
-      }
-    };
-
-    loadGift();
-  }, [giftId]);
-
     React.useEffect(() => {
     if (!giftId) return;
 
     const loadGift = async () => {
       try {
         const { data: gift, error } =
-          await supabase
-            .from("gifts")
-            .select("gift_data")
-            .eq("id", giftId)
-            .single();
+          await supabase.rpc("get_gift", {
+            gift_id: giftId,
+          });
 
         if (error) {
           throw error;
         }
 
-        setData(gift.gift_data);
+        if (!gift) {
+          throw new Error("Gift not found");
+        }
+
+        setData(gift);
         setMode("view");
       } catch (error) {
         console.error(
@@ -505,21 +474,23 @@
     setCreatingGift(true);
 
     try {
-      const { data: gift, error } =
-        await supabase
-          .from("gifts")
-          .insert({
-            gift_data: data,
-          })
-          .select("id")
-          .single();
+      // The ID is made here because visitors can add gifts
+      // but can't read the gifts table back.
+      const newGiftId = crypto.randomUUID();
+
+      const { error } = await supabase
+        .from("gifts")
+        .insert({
+          id: newGiftId,
+          gift_data: data,
+        });
 
       if (error) {
         throw error;
       }
 
       const url =
-        `${window.location.origin}/b/${gift.id}`;
+        `${window.location.origin}/b/${newGiftId}`;
 
       setShareLink(url);
       setMode("share");
