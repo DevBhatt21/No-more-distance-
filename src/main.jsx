@@ -1,6 +1,7 @@
   import React, { useMemo, useState } from "react";
   import { createRoot } from "react-dom/client";
   import { supabase } from "./lib/supabase";
+  import PrivacyPage from "./PrivacyPage";
   import {
     ArrowRight,
     ArrowLeft,
@@ -909,6 +910,10 @@ if (mode === "error") {
               love.
             </small>
 
+            <a className="privacy-link" href="/privacy">
+              Privacy &amp; deleting a gift
+            </a>
+
           </div>
 
         </main>
@@ -1340,7 +1345,7 @@ if (mode === "error") {
 
           <input
             type="file"
-            accept="image/*"
+            accept="image/jpeg,image/png,image/webp"
             multiple
             onChange={addPhoto}
           />
@@ -1352,10 +1357,18 @@ if (mode === "error") {
           </strong>
 
           <span>
-            JPG, PNG or WEBP
+            JPG, PNG or WEBP, up to 10 MB each
           </span>
 
         </label>
+
+        <p className="photo-notice">
+          Photos upload as soon as you choose them, and anyone
+          with the gift link can see them.{" "}
+          <a href="/privacy" target="_blank" rel="noreferrer">
+            Privacy
+          </a>
+        </p>
 
         {data.photos.length > 0 && (
           <div className="photo-editor">
@@ -2273,6 +2286,10 @@ if (mode === "error") {
                   for someone →
                 </a>
 
+                <a className="privacy-link" href="/privacy">
+                  Privacy &amp; deleting a gift
+                </a>
+
               </div>
 
             </footer>
@@ -2321,5 +2338,7 @@ if (mode === "error") {
   createRoot(
     document.getElementById("root")
   ).render(
-    <App />
+    /^\/privacy\/?$/.test(window.location.pathname)
+      ? <PrivacyPage />
+      : <App />
   );
