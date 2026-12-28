@@ -114,8 +114,7 @@ export default function PrivacyPage() {
           Depending on where you live, you may have the right to see,
           correct, download or delete your information. Email us to
           ask. You can also complain to your data protection
-          regulator, which in the UK is the{" "}
-          <a href="https://ico.org.uk/make-a-complaint/">ICO</a>.
+          regulator
         </p>
 
         <h2>Contact</h2>
